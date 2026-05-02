@@ -48,6 +48,7 @@ Thumbs.db
 # Outputs and generated files
 outputs/
 *.html
+!startupmain.html
 *.geojson
 *.geotiff
 *.tif

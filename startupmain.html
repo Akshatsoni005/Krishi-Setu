@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KrishiSetu - Digital Agriculture Platform for Indian Farmers">
+    <meta name="theme-color" content="#2d6a4f">
+    <title>KrishiSetu - Digital Agriculture Platform</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --primary-dark: #1b4332;
+            --primary-light: #74c69d;
+            --accent: #d8f3dc;
+            --warning: #e9c46a;
+            --danger: #e76f51;
+            --info: #457b9d;
+            --bg: #f8faf9;
+            --card: #ffffff;
+            --text: #1a1a2e;
+            --text-light: #6c757d;
+            --border: #e9ecef;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-light);
+            border-radius: 4px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .lang-toggle {
+            background: var(--accent);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .lang-toggle:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-light);
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 25px 30px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: white;
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .feature-card-float {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .feature-card-float:nth-child(2) {
+            animation-delay: 1s;
+            margin-left: 2rem;
+        }
+
+        .feature-card-float:nth-child(3) {
+            animation-delay: 2s;
+            margin-left: 1rem;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.125rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Mandi Rates Section */
+        .mandi-section {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .mandi-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.5rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        .search-box::before {
+            content: '🔍';
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .filter-select {
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            min-width: 150px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .mandi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .commodity-card {
+            background: var(--bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .commodity-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .commodity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .commodity-name {
+            font-weight: 700;
+            font-size: 1.125rem;
+            color: var(--text);
+        }
+
+        .commodity-hindi {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .trend {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            background: #d8f3dc;
+            color: #2d6a4f;
+        }
+
+        .trend-down {
+            background: #fde8e8;
+            color: #e76f51;
+        }
+
+        .price-main {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-unit {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .mandi-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        /* Crop Doctor Section */
+        .doctor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .upload-zone {
+            background: var(--card);
+            border: 3px dashed var(--primary-light);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.dragover {
+            background: var(--accent);
+            border-color: var(--primary);
+        }
+
+        .upload-zone input {
+            display: none;
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .upload-zone h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-zone p {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            border-radius: 16px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .diagnosis-result {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: none;
+        }
+
+        .diagnosis-result.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+
+        .treatment-steps {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .treatment-steps li {
+            padding: 0.75rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .treatment-steps li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* Weather Section */
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .weather-card {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        .weather-temp {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .weather-icon {
+            font-size: 4rem;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .weather-detail {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .weather-detail-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .weather-detail-label {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .advisory-box {
+            background: linear-gradient(135deg, #fff9db 0%, #fff3bf 100%);
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        .advisory-box h4 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .advisory-box p {
+            color: #856404;
+            font-size: 0.95rem;
+        }
+
+        /* Schemes Section */
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .scheme-card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scheme-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary);
+        }
+
+        .scheme-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+        }
+
+        .scheme-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--accent);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .scheme-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .scheme-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .scheme-benefit {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg);
+            border-radius: 12px;
+            margin-bottom: 0.75rem;
+        }
+
+        .scheme-benefit-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .eligibility-check {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .check-btn {
+            width: 100%;
+            padding: 0.875rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .check-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .eligibility-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            display: none;
+        }
+
+        .eligibility-result.eligible {
+            display: block;
+            background: #d8f3dc;
+            color: #1b4332;
+        }
+
+        .eligibility-result.not-eligible {
+            display: block;
+            background: #fde8e8;
+            color: #9b2226;
+        }
+
+        /* Irrigation Calculator */
+        .calc-container {
+            background: var(--card);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 79, 0.1);
+        }
+
+        .calc-result {
+            background: var(--accent);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            display: none;
+        }
+
+        .calc-result.active {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        .water-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: 3rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .doctor-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.75rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .mandi-grid,
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 1rem auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🌾</div>
+                <span data-en="KrishiSetu" data-hi="कृषिसेतु">KrishiSetu</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#mandi" data-en="Mandi Rates" data-hi="मंडी भाव">Mandi Rates</a></li>
+                <li><a href="#doctor" data-en="Crop Doctor" data-hi="फसल डॉक्टर">Crop Doctor</a></li>
+                <li><a href="#weather" data-en="Weather" data-hi="मौसम">Weather</a></li>
+                <li><a href="#schemes" data-en="Govt Schemes" data-hi="सरकारी योजनाएं">Govt Schemes</a></li>
+                <li><a href="#irrigation" data-en="Irrigation" data-hi="सिंचाई">Irrigation</a></li>
+            </ul>
+            <button class="lang-toggle" onclick="toggleLanguage()">
+                <span id="lang-text">हिंदी</span>
+            </button>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 data-en="Empowering Indian Farmers with <span>Digital Intelligence</span>"
+                    data-hi="भारतीय किसानों को <span>डिजिटल बुद्धिमत्ता</span> से सशक्त बनाना">
+                    Empowering Indian Farmers with <span>Digital Intelligence</span>
+                </h1>
+                <p data-en="Real-time market prices, AI crop diagnosis, weather advisories, and direct access to government schemes — all in one platform."
+                    data-hi="वास्तविक समय के बाजार मूल्य, AI फसल निदान, मौसम सलाह और सरकारी योजनाओं की सीधी पहुंच — सब एक ही मंच पर।">
+                    Real-time market prices, AI crop diagnosis, weather advisories, and direct access to government
+                    schemes — all in one platform.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" id="stat-farmers">0</div>
+                        <div class="stat-label" data-en="Farmers Connected" data-hi="किसान जुड़े">Farmers Connected
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="stat-mandis">0</div>
+                        <div class="stat-label" data-en="Mandis Covered" data-hi="मंडियां कवर">Mandis Covered</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" id="stat-income">0%</div>
+                        <div class="stat-label" data-en="Income Increase" data-hi="आय में वृद्धि">Income Increase</div>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <a href="#mandi" class="btn btn-primary" data-en="Check Today's Rates"
+                        data-hi="आज के भाव देखें">Check Today's Rates</a>
+                    <a href="#doctor" class="btn btn-secondary" data-en="Diagnose Crop"
+                        data-hi="फसल का निदान करें">Diagnose Crop</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="feature-card-float">
+                    <div class="feature-icon">📈</div>
+                    <div>
+                        <div style="font-weight: 700;">Wheat Prices Up 12%</div>
+                        <div style="font-size: 0.875rem; opacity: 0.8;">Azadpur Mandi, Delhi</div>
+                    </div>
+                </div>
+                <div class="feature-card-float">
+                    <div class="feature-icon">🌧️</div>
+                    <div>
+                        <div style="font-weight: 700;">Rain Alert: 48 Hours</div>
+                        <div style="font-size: 0.875rem; opacity: 0.8;">Delay pesticide spraying</div>
+                    </div>
+                </div>
+                <div class="feature-card-float">
+                    <div class="feature-icon">💰</div>
+                    <div>
+                        <div style="font-weight: 700;">PM-KISAN: ₹2,000</div>
+                        <div style="font-size: 0.875rem; opacity: 0.8;">15th installment released</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mandi Rates Section -->
+    <section id="mandi">
+        <div class="section-header fade-in">
+            <div class="badge" data-en="Live Market Intelligence" data-hi="लाइव बाजार जानकारी">Live Market Intelligence
+            </div>
+            <h2 data-en="Mandi Bhav (Market Rates)" data-hi="मंडी भाव">Mandi Bhav (Market Rates)</h2>
+            <p data-en="Real-time prices from 3,000+ APMC markets across India. Know what your crop is worth before you sell."
+                data-hi="भारत भर में 3,000+ APMC बाजारों से वास्तविक समय के मूल्य। बेचने से पहले जानें कि आपकी फसल कितनी कीमती है।">
+                Real-time prices from 3,000+ APMC markets across India. Know what your crop is worth before you sell.
+            </p>
+        </div>
+
+        <div class="mandi-section fade-in">
+            <div class="mandi-controls">
+                <div class="search-box">
+                    <input type="text" id="commoditySearch"
+                        placeholder="Search commodity (e.g., Wheat, Tomato, Cotton)..." onkeyup="filterCommodities()">
+                </div>
+                <select class="filter-select" id="stateFilter" onchange="filterCommodities()">
+                    <option value="all" data-en="All States" data-hi="सभी राज्य">All States</option>
+                    <option value="punjab">Punjab</option>
+                    <option value="haryana">Haryana</option>
+                    <option value="up">Uttar Pradesh</option>
+                    <option value="mp">Madhya Pradesh</option>
+                    <option value="maharashtra">Maharashtra</option>
+                    <option value="gujarat">Gujarat</option>
+                    <option value="rajasthan">Rajasthan</option>
+                    <option value="karnataka">Karnataka</option>
+                </select>
+                <select class="filter-select" id="sortFilter" onchange="filterCommodities()">
+                    <option value="trending" data-en="Trending" data-hi="ट्रेंडिंग">Trending</option>
+                    <option value="high" data-en="Price: High to Low" data-hi="कीमत: उच्च से निम्न">Price: High to Low
+                    </option>
+                    <option value="low" data-en="Price: Low to High" data-hi="कीमत: निम्न से उच्च">Price: Low to High
+                    </option>
+                </select>
+            </div>
+            <div class="mandi-grid" id="mandiGrid">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Doctor Section -->
+    <section id="doctor">
+        <div class="section-header fade-in">
+            <div class="badge" data-en="AI-Powered" data-hi="AI-संचालित">AI-Powered</div>
+            <h2 data-en="Crop Doctor" data-hi="फसल डॉक्टर">Crop Doctor</h2>
+            <p data-en="Upload a photo of your affected crop. Our AI identifies diseases, pests, and nutrient deficiencies with treatment recommendations."
+                data-hi="अपनी प्रभावित फसल की फोटो अपलोड करें। हमारा AI रोग, कीटों और पोषक तत्वों की कमी की पहचान करता है और उपचार की सलाह देता है।">
+                Upload a photo of your affected crop. Our AI identifies diseases, pests, and nutrient deficiencies with
+                treatment recommendations.
+            </p>
+        </div>
+
+        <div class="doctor-container fade-in">
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('cropImage').click()">
+                <input type="file" id="cropImage" accept="image/*" onchange="handleImageUpload(event)">
+                <div class="upload-icon">📷</div>
+                <h3 data-en="Click to upload crop photo" data-hi="फसल की फोटो अपलोड करने के लिए क्लिक करें">Click to
+                    upload crop photo</h3>
+                <p data-en="Supports JPG, PNG up to 10MB. Works offline too."
+                    data-hi="JPG, PNG 10MB तक समर्थित। ऑफलाइन भी काम करता है।">Supports JPG, PNG up to 10MB. Works
+                    offline too.</p>
+                <img id="previewImage" class="preview-image" alt="Preview">
+            </div>
+
+            <div class="diagnosis-result" id="diagnosisResult">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="width: 60px; height: 60px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.75rem;"
+                        id="resultIcon">🔬</div>
+                    <div>
+                        <div style="font-size: 0.875rem; color: var(--text-light);" data-en="Diagnosis Result"
+                            data-hi="निदान परिणाम">Diagnosis Result</div>
+                        <div style="font-size: 1.5rem; font-weight: 700;" id="diseaseName">--</div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="font-weight: 600;" data-en="AI Confidence" data-hi="AI विश्वास">AI
+                            Confidence</span>
+                        <span style="font-weight: 700; color: var(--primary);" id="confidenceText">0%</span>
+                    </div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div style="background: var(--bg); padding: 1.5rem; border-radius: 16px; margin-bottom: 1.5rem;">
+                    <h4 style="margin-bottom: 0.75rem; color: var(--primary);" data-en="Symptoms Detected"
+                        data-hi="पहचाने गए लक्षण">Symptoms Detected</h4>
+                    <p id="symptomsText" style="color: var(--text-light); line-height: 1.8;">--</p>
+                </div>
+
+                <h4 style="margin-bottom: 1rem; color: var(--primary);" data-en="Recommended Treatment"
+                    data-hi="सुझाया गया उपचार">Recommended Treatment</h4>
+                <ul class="treatment-steps" id="treatmentSteps">
+                    <!-- Populated by JS -->
+                </ul>
+
+                <div
+                    style="margin-top: 1.5rem; padding: 1rem; background: #e7f3ff; border-radius: 12px; border-left: 4px solid var(--info);">
+                    <strong style="color: var(--info);" data-en="Prevention Tip:" data-hi="रोकथाम टिप:">Prevention
+                        Tip:</strong>
+                    <span id="preventionText" style="color: var(--info);">--</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Section -->
+    <section id="weather">
+        <div class="section-header fade-in">
+            <div class="badge" data-en="IMD Integrated" data-hi="IMD एकीकृत">IMD Integrated</div>
+            <h2 data-en="Weather & Farming Advisory" data-hi="मौसम और कृषि सलाह">Weather & Farming Advisory</h2>
+            <p data-en="Hyperlocal weather forecasts with AI-generated farming recommendations for your specific crop and growth stage."
+                data-hi="आपकी विशिष्ट फसल और विकास अवस्था के लिए AI-जनित कृषि सलाह के साथ हाइपरलोकल मौसम पूर्वानुमान।">
+                Hyperlocal weather forecasts with AI-generated farming recommendations for your specific crop and growth
+                stage.
+            </p>
+        </div>
+
+        <div class="weather-grid fade-in">
+            <div class="weather-card">
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.875rem; color: var(--text-light);" data-en="Current Weather"
+                        data-hi="वर्तमान मौसम">Current Weather</div>
+                    <div style="font-weight: 700; color: var(--text);">Ludhiana, Punjab</div>
+                </div>
+                <div class="weather-main">
+                    <div>
+                        <div class="weather-temp">34°C</div>
+                        <div style="color: var(--text-light);" data-en="Partly Cloudy" data-hi="आंशिक रूप से बादल छाए">
+                            Partly Cloudy</div>
+                    </div>
+                    <div class="weather-icon">⛅</div>
+                </div>
+                <div class="weather-details">
+                    <div class="weather-detail">
+                        <div class="weather-detail-value">62%</div>
+                        <div class="weather-detail-label" data-en="Humidity" data-hi="आर्द्रता">Humidity</div>
+                    </div>
+                    <div class="weather-detail">
+                        <div class="weather-detail-value">12 km/h</div>
+                        <div class="weather-detail-label" data-en="Wind" data-hi="हवा">Wind</div>
+                    </div>
+                    <div class="weather-detail">
+                        <div class="weather-detail-value">0 mm</div>
+                        <div class="weather-detail-label" data-en="Rainfall" data-hi="वर्षा">Rainfall</div>
+                    </div>
+                    <div class="weather-detail">
+                        <div class="weather-detail-value">42°C</div>
+                        <div class="weather-detail-label" data-en="Feels Like" data-hi="महसूस होता है">Feels Like</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weather-card">
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.875rem; color: var(--text-light);" data-en="5-Day Forecast"
+                        data-hi="5-दिन का पूर्वानुमान">5-Day Forecast</div>
+                </div>
+                <div id="forecastContainer" style="display: flex; flex-direction: column; gap: 1rem;">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="weather-card" style="grid-column: 1 / -1;">
+                <div class="advisory-box">
+                    <h4>⚠️ <span data-en="Farming Advisory" data-hi="कृषि सलाह">Farming Advisory</span></h4>
+                    <p id="advisoryText"
+                        data-en="Heat wave expected in next 48 hours. Irrigate wheat fields early morning or evening. Avoid spraying pesticides during peak heat. Consider light mulching for vegetable crops to retain soil moisture."
+                        data-hi="अगले 48 घंटों में लू की संभावना। गेहूं के खेतों की सिंचाई सुबह या शाम को करें। अधिकतम गर्मी के दौरान कीटनाशक छिड़काव से बचें। मिट्टी की नमी बनाए रखने के लिए सब्जी की फसलों में हल्की मल्चिंग पर विचार करें।">
+                        Heat wave expected in next 48 hours. Irrigate wheat fields early morning or evening. Avoid
+                        spraying pesticides during peak heat. Consider light mulching for vegetable crops to retain soil
+                        moisture.
+                    </p>
+                </div>
+                <div
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div style="background: var(--bg); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🌾</div>
+                        <div style="font-weight: 600; font-size: 0.875rem;"
+                            data-en="Best sowing window: Oct 25 - Nov 15"
+                            data-hi="बुवाई की सर्वोत्तम विंडो: 25 अक्टूबर - 15 नवंबर">Best sowing window: Oct 25 - Nov
+                            15</div>
+                    </div>
+                    <div style="background: var(--bg); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">💧</div>
+                        <div style="font-weight: 600; font-size: 0.875rem;" data-en="Irrigation needed in 3 days"
+                            data-hi="3 दिनों में सिंचाई की आवश्यकता">Irrigation needed in 3 days</div>
+                    </div>
+                    <div style="background: var(--bg); padding: 1rem; border-radius: 12px; text-align: center;">
+                        <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">🐛</div>
+                        <div style="font-weight: 600; font-size: 0.875rem;" data-en="Low pest risk this week"
+                            data-hi="इस सप्ताह कम कीट जोखिम">Low pest risk this week</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Schemes Section -->
+    <section id="schemes">
+        <div class="section-header fade-in">
+            <div class="badge" data-en="Direct Benefit Transfer" data-hi="सीधा लाभ हस्तांतरण">Direct Benefit Transfer
+            </div>
+            <h2 data-en="Government Schemes & Eligibility" data-hi="सरकारी योजनाएं और पात्रता">Government Schemes &
+                Eligibility</h2>
+            <p data-en="Check your eligibility for central and state government schemes. Apply directly through the platform with document upload."
+                data-hi="केंद्र और राज्य सरकार की योजनाओं के लिए अपनी पात्रता जांचें। दस्तावेज अपलोड के माध्यम से सीधे मंच के माध्यम से आवेदन करें।">
+                Check your eligibility for central and state government schemes. Apply directly through the platform
+                with document upload.
+            </p>
+        </div>
+
+        <div class="schemes-grid fade-in" id="schemesGrid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- Irrigation Calculator -->
+    <section id="irrigation">
+        <div class="section-header fade-in">
+            <div class="badge" data-en="Water Conservation" data-hi="जल संरक्षण">Water Conservation</div>
+            <h2 data-en="Smart Irrigation Calculator" data-hi="स्मार्ट सिंचाई कैलकुलेटर">Smart Irrigation Calculator
+            </h2>
+            <p data-en="Calculate exact water requirements based on crop type, growth stage, soil type, and weather conditions. Save up to 40% water."
+                data-hi="फसल के प्रकार, विकास अवस्था, मिट्टी के प्रकार और मौसम की स्थिति के आधार पर सटीक जल आवश्यकताओं की गणना करें। 40% तक पानी बचाएं।">
+                Calculate exact water requirements based on crop type, growth stage, soil type, and weather conditions.
+                Save up to 40% water.
+            </p>
+        </div>
+
+        <div class="calc-container fade-in">
+            <div class="form-group">
+                <label data-en="Select Crop" data-hi="फसल चुनें">Select Crop</label>
+                <select id="calcCrop">
+                    <option value="wheat">Wheat (गेहूं)</option>
+                    <option value="rice">Rice (चावल)</option>
+                    <option value="cotton">Cotton (कपास)</option>
+                    <option value="sugarcane">Sugarcane (गन्ना)</option>
+                    <option value="tomato">Tomato (टमाटर)</option>
+                    <option value="potato">Potato (आलू)</option>
+                    <option value="onion">Onion (प्याज)</option>
+                    <option value="maize">Maize (मक्का)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label data-en="Growth Stage" data-hi="विकास अवस्था">Growth Stage</label>
+                <select id="calcStage">
+                    <option value="initial" data-en="Initial/Germination" data-hi="प्रारंभिक/अंकुरण">Initial/Germination
+                    </option>
+                    <option value="vegetative" data-en="Vegetative Development" data-hi="वनस्पतिक विकास">Vegetative
+                        Development</option>
+                    <option value="flowering" data-en="Flowering/Fruiting" data-hi="फूलना/फलना">Flowering/Fruiting
+                    </option>
+                    <option value="maturity" data-en="Maturity/Harvest" data-hi="परिपक्वता/कटाई">Maturity/Harvest
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label data-en="Soil Type" data-hi="मिट्टी का प्रकार">Soil Type</label>
+                <select id="calcSoil">
+                    <option value="sandy" data-en="Sandy (High drainage)" data-hi="रेतली (उच्च जल निकास)">Sandy (High
+                        drainage)</option>
+                    <option value="loamy" data-en="Loamy (Balanced)" data-hi="दोमट (संतुलित)">Loamy (Balanced)</option>
+                    <option value="clay" data-en="Clay (Low drainage)" data-hi="चिकनी मिट्टी (कम जल निकास)">Clay (Low
+                        drainage)</option>
+                    <option value="silty" data-en="Silty (Medium)" data-hi="गादयुक्त (मध्यम)">Silty (Medium)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label data-en="Field Area (in Acres)" data-hi="खेत का क्षेत्रफल (एकड़ में)">Field Area (in
+                    Acres)</label>
+                <input type="number" id="calcArea" placeholder="e.g., 2.5" min="0.1" step="0.1" value="1">
+            </div>
+            <button class="check-btn" onclick="calculateIrrigation()" data-en="Calculate Water Requirement"
+                data-hi="जल आवश्यकता की गणना करें">Calculate Water Requirement</button>
+
+            <div class="calc-result" id="calcResult">
+                <div style="text-align: center; margin-bottom: 1rem;">
+                    <div style="font-size: 0.875rem; color: var(--text-light);" data-en="Recommended Water per Acre"
+                        data-hi="प्रति एकड़ अनुशंसित जल">Recommended Water per Acre</div>
+                    <div class="water-amount" id="waterAmount">0 L</div>
+                </div>
+                <div style="background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem;">
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;" data-en="Irrigation Schedule"
+                        data-hi="सिंचाई कार्यक्रम">Irrigation Schedule</div>
+                    <div id="irrigationSchedule" style="color: var(--text-light); font-size: 0.95rem;"></div>
+                </div>
+                <div style="background: white; padding: 1rem; border-radius: 12px;">
+                    <div style="font-weight: 600; margin-bottom: 0.5rem;" data-en="Water Saving Tips"
+                        data-hi="जल बचत के उपाय">Water Saving Tips</div>
+                    <div id="waterTips" style="color: var(--text-light); font-size: 0.95rem;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>🌾 KrishiSetu</h3>
+                <p data-en="Bridging the digital divide for Indian agriculture. Empowering 150 million farmers with technology that works in low-connectivity environments and speaks their language."
+                    data-hi="भारतीय कृषि के लिए डिजिटल खाई को पाटना। कम कनेक्टिविटी वाले वातावरण में काम करने वाली और उनकी भाषा बोलने वाली तकनीक के साथ 15 करोड़ किसानों को सशक्त बनाना।">
+                    Bridging the digital divide for Indian agriculture. Empowering 150 million farmers with technology
+                    that works in low-connectivity environments and speaks their language.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4 data-en="Platform" data-hi="मंच">Platform</h4>
+                <ul>
+                    <li><a href="#mandi" data-en="Mandi Rates" data-hi="मंडी भाव">Mandi Rates</a></li>
+                    <li><a href="#doctor" data-en="Crop Doctor" data-hi="फसल डॉक्टर">Crop Doctor</a></li>
+                    <li><a href="#weather" data-en="Weather" data-hi="मौसम">Weather</a></li>
+                    <li><a href="#schemes" data-en="Schemes" data-hi="योजनाएं">Schemes</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-en="Support" data-hi="सहायता">Support</h4>
+                <ul>
+                    <li><a href="#" data-en="Help Center" data-hi="सहायता केंद्र">Help Center</a></li>
+                    <li><a href="#" data-en="Kisan Call Center: 1800-180-1551"
+                            data-hi="किसान कॉल सेंटर: 1800-180-1551">Kisan Call Center: 1800-180-1551</a></li>
+                    <li><a href="#" data-en="WhatsApp Support" data-hi="व्हाट्सएप सहायता">WhatsApp Support</a></li>
+                    <li><a href="#" data-en="Offline Mode Guide" data-hi="ऑफलाइन मोड गाइड">Offline Mode Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4 data-en="Partners" data-hi="भागीदार">Partners</h4>
+                <ul>
+                    <li><a href="#"> Ministry of Agriculture</a></li>
+                    <li><a href="#"> NABARD</a></li>
+                    <li><a href="#"> eNAM</a></li>
+                    <li><a href="#"> IMD</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 KrishiSetu. <span data-en="Built for Bharat." data-hi="भारत के लिए निर्मित।">Built for
+                    Bharat.</span></p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ========== LANGUAGE TOGGLE ==========
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'hi' : 'en';
+            document.getElementById('lang-text').textContent = currentLang === 'en' ? 'हिंदी' : 'English';
+
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = el.getAttribute(`data-${currentLang}`);
+                } else {
+                    el.innerHTML = el.getAttribute(`data-${currentLang}`);
+                }
+            });
+
+            // Update select options that have data attributes
+            document.querySelectorAll('option[data-en]').forEach(opt => {
+                opt.textContent = opt.getAttribute(`data-${currentLang}`);
+            });
+
+            showToast(currentLang === 'hi' ? 'भाषा हिंदी में बदली गई' : 'Language changed to English');
+        }
+
+        // ========== ANIMATED COUNTERS ==========
+        function animateCounter(id, target, suffix = '') {
+            const el = document.getElementById(id);
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    el.textContent = target + suffix;
+                    clearInterval(timer);
+                } else {
+                    el.textContent = Math.floor(current) + suffix;
+                }
+            }, 20);
+        }
+
+        setTimeout(() => {
+            animateCounter('stat-farmers', 2500000, '+');
+            animateCounter('stat-mandis', 3200, '+');
+            animateCounter('stat-income', 35, '%');
+        }, 500);
+
+        // ========== MANDI DATA ==========
+        const mandiData = [
+            { name: 'Wheat', hindi: 'गेहूं', price: 2425, unit: 'per quintal', mandi: 'Khanna, Punjab', state: 'punjab', trend: 'up', change: 3.2, icon: '🌾' },
+            { name: 'Rice (Basmati)', hindi: 'बासमती चावल', price: 3850, unit: 'per quintal', mandi: 'Karnal, Haryana', state: 'haryana', trend: 'up', change: 1.8, icon: '🍚' },
+            { name: 'Cotton', hindi: 'कपास', price: 7120, unit: 'per quintal', mandi: 'Rajkot, Gujarat', state: 'gujarat', trend: 'down', change: -0.5, icon: '☁️' },
+            { name: 'Sugarcane', hindi: 'गन्ना', price: 340, unit: 'per quintal', mandi: 'Muzaffarnagar, UP', state: 'up', trend: 'up', change: 0, icon: '🎋' },
+            { name: 'Tomato', hindi: 'टमाटर', price: 1850, unit: 'per quintal', mandi: 'Azadpur, Delhi', state: 'up', trend: 'up', change: 12.5, icon: '🍅' },
+            { name: 'Onion', hindi: 'प्याज', price: 2200, unit: 'per quintal', mandi: 'Lasalgaon, Maharashtra', state: 'maharashtra', trend: 'down', change: -4.2, icon: '🧅' },
+            { name: 'Potato', hindi: 'आलू', price: 1450, unit: 'per quintal', mandi: 'Agra, UP', state: 'up', trend: 'up', change: 2.1, icon: '🥔' },
+            { name: 'Mustard', hindi: 'सरसों', price: 5650, unit: 'per quintal', mandi: 'Jaipur, Rajasthan', state: 'rajasthan', trend: 'up', change: 5.4, icon: '🌱' },
+            { name: 'Soybean', hindi: 'सोयाबीन', price: 4800, unit: 'per quintal', mandi: 'Indore, MP', state: 'mp', trend: 'down', change: -1.2, icon: '🫘' },
+            { name: 'Maize', hindi: 'मक्का', price: 2100, unit: 'per quintal', mandi: 'Davanagere, Karnataka', state: 'karnataka', trend: 'up', change: 0.8, icon: '🌽' },
+            { name: 'Chickpea', hindi: 'चना', price: 5230, unit: 'per quintal', mandi: 'Bikaner, Rajasthan', state: 'rajasthan', trend: 'up', change: 3.5, icon: '🫛' },
+            { name: 'Groundnut', hindi: 'मूंगफली', price: 6350, unit: 'per quintal', mandi: 'Junagadh, Gujarat', state: 'gujarat', trend: 'up', change: 2.8, icon: '🥜' }
+        ];
+
+        function renderMandi(data) {
+            const grid = document.getElementById('mandiGrid');
+            grid.innerHTML = data.map(item => `
+                <div class="commodity-card" onclick="showToast('${item.name}: ₹${item.price}/quintal at ${item.mandi}')">
+                    <div class="commodity-header">
+                        <div>
+                            <div class="commodity-name">${item.icon} ${item.name}</div>
+                            <div class="commodity-hindi">${item.hindi}</div>
+                        </div>
+                        <span class="trend trend-${item.trend}">${item.trend === 'up' ? '↑' : '↓'} ${Math.abs(item.change)}%</span>
+                    </div>
+                    <div class="price-main">₹${item.price.toLocaleString()} <span class="price-unit">${item.unit}</span></div>
+                    <div class="mandi-info">
+                        <span>📍 ${item.mandi}</span>
+                        <span>Updated today</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterCommodities() {
+            const search = document.getElementById('commoditySearch').value.toLowerCase();
+            const state = document.getElementById('stateFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            let filtered = mandiData.filter(item => {
+                const matchesSearch = item.name.toLowerCase().includes(search) || item.hindi.includes(search);
+                const matchesState = state === 'all' || item.state === state;
+                return matchesSearch && matchesState;
+            });
+
+            if (sort === 'high') filtered.sort((a, b) => b.price - a.price);
+            if (sort === 'low') filtered.sort((a, b) => a.price - b.price);
+            if (sort === 'trending') filtered.sort((a, b) => Math.abs(b.change) - Math.abs(a.change));
+
+            renderMandi(filtered);
+        }
+
+        renderMandi(mandiData);
+
+        // ========== CROP DOCTOR ==========
+        const diseaseDB = {
+            'wheat': {
+                name: 'Yellow Rust (Puccinia striiformis)',
+                hindi: 'पीला रतुआ (पक्सीनिया स्ट्राइफॉर्मिस)',
+                confidence: 94,
+                icon: '🔬',
+                symptoms: 'Yellow-orange pustules arranged in stripes on leaves. Severe infection causes leaf drying and stunted growth. Most active in 10-15°C with high humidity.',
+                treatment: [
+                    'Spray Propiconazole 25% EC @ 1ml/litre or Tebuconazole 50% + Trifloxystrobin 25% WG @ 0.5g/litre',
+                    'Apply first spray at disease appearance, second after 15 days',
+                    'Remove and burn severely infected crop debris',
+                    'Grow resistant varieties like HD-2967, HD-3086'
+                ],
+                prevention: 'Avoid excessive nitrogen. Ensure proper spacing for air circulation. Monitor fields regularly during January-February.'
+            },
+            'rice': {
+                name: 'Blast Disease (Magnaporthe oryzae)',
+                hindi: 'ब्लास्ट रोग (मैग्नापोर्थे ऑराइज़)',
+                confidence: 91,
+                icon: '🦠',
+                symptoms: 'Diamond-shaped lesions with gray centers and brown margins on leaves. Neck blast causes empty grains and severe yield loss.',
+                treatment: [
+                    'Spray Tricyclazole 75% WP @ 1g/litre or Isoprothiolane 40% EC @ 1.5ml/litre',
+                    'For neck blast, spray at panicle initiation stage',
+                    'Avoid water stress during flowering stage',
+                    'Use certified seeds of resistant varieties like Pusa Basmati-1509'
+                ],
+                prevention: 'Balanced fertilization with proper NPK ratio. Avoid excess nitrogen. Maintain 2-5 cm water level in field.'
+            },
+            'cotton': {
+                name: 'Bollworm Infestation',
+                hindi: 'बोलवर्म का प्रकोप',
+                confidence: 88,
+                icon: '🐛',
+                symptoms: 'Holes in bolls with fecal matter. Larvae bore into squares, flowers, and bolls. Internal damage to seeds and lint.',
+                treatment: [
+                    'Install pheromone traps @ 5/acre for monitoring',
+                    'Release Trichogramma chilonis @ 1.5 lakh eggs/acre at 15 days interval',
+                    'Spray Emamectin Benzoate 5% SG @ 0.4g/litre or Spinetoram 11.7% SC @ 0.3ml/litre',
+                    'Follow IPM - conserve natural enemies like Chrysoperla'
+                ],
+                prevention: 'Crop rotation with non-host crops. Deep summer ploughing. Use Bt cotton varieties approved by GEAC.'
+            },
+            'default': {
+                name: 'Leaf Spot / Blight Complex',
+                hindi: 'पत्ती धब्बा / झुलसा रोग संकुल',
+                confidence: 82,
+                icon: '🔍',
+                symptoms: 'Circular to irregular spots on leaves with yellow halos. Center of spots may have tiny black dots (fungal fruiting bodies). Progressive defoliation in humid conditions.',
+                treatment: [
+                    'Spray Mancozeb 75% WP @ 2g/litre as preventive measure',
+                    'For active infection, use Carbendazim 50% WP @ 1g/litre or Hexaconazole 5% EC @ 2ml/litre',
+                    'Remove and destroy infected plant parts',
+                    'Improve field drainage and reduce plant density'
+                ],
+                prevention: 'Use disease-free seeds. Practice crop rotation. Avoid overhead irrigation. Maintain field sanitation.'
+            }
+        };
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const preview = document.getElementById('previewImage');
+                preview.src = e.target.result;
+                preview.style.display = 'block';
+
+                showToast(currentLang === 'hi' ? 'फोटो अपलोड हो रही है...' : 'Analyzing crop photo...');
+
+                // Simulate AI analysis
+                setTimeout(() => {
+                    const crops = ['wheat', 'rice', 'cotton', 'default'];
+                    const randomCrop = crops[Math.floor(Math.random() * crops.length)];
+                    showDiagnosis(randomCrop);
+                }, 2000);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function showDiagnosis(cropKey) {
+            const data = diseaseDB[cropKey] || diseaseDB['default'];
+            const resultDiv = document.getElementById('diagnosisResult');
+
+            document.getElementById('resultIcon').textContent = data.icon;
+            document.getElementById('diseaseName').textContent = currentLang === 'hi' ? data.hindi : data.name;
+            document.getElementById('confidenceText').textContent = data.confidence + '%';
+            document.getElementById('confidenceBar').style.width = data.confidence + '%';
+            document.getElementById('symptomsText').textContent = data.symptoms;
+            document.getElementById('preventionText').textContent = data.prevention;
+
+            const stepsList = document.getElementById('treatmentSteps');
+            stepsList.innerHTML = data.treatment.map(step => `<li>${step}</li>`).join('');
+
+            resultDiv.classList.add('active');
+            showToast(currentLang === 'hi' ? 'निदान तैयार!' : 'Diagnosis ready!');
+        }
+
+        // ========== WEATHER FORECAST ==========
+        const forecastData = [
+            { day: 'Tomorrow', hi: '36°', lo: '24°', icon: '☀️', condition: 'Sunny' },
+            { day: 'Day 2', hi: '35°', lo: '25°', icon: '⛅', condition: 'Partly Cloudy' },
+            { day: 'Day 3', hi: '33°', lo: '24°', icon: '🌧️', condition: 'Light Rain' },
+            { day: 'Day 4', hi: '32°', lo: '23°', icon: '🌧️', condition: 'Thunderstorm' },
+            { day: 'Day 5', hi: '34°', lo: '24°', icon: '☀️', condition: 'Clear' }
+        ];
+
+        function renderForecast() {
+            const container = document.getElementById('forecastContainer');
+            container.innerHTML = forecastData.map(day => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: var(--bg); border-radius: 12px;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="font-size: 1.5rem;">${day.icon}</span>
+                        <div>
+                            <div style="font-weight: 600;">${day.day}</div>
+                            <div style="font-size: 0.875rem; color: var(--text-light);">${day.condition}</div>
+                        </div>
+                    </div>
+                    <div style="font-weight: 700;">
+                        <span style="color: var(--danger);">${day.hi}</span> / <span style="color: var(--info);">${day.lo}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+        renderForecast();
+
+        // ========== GOVERNMENT SCHEMES ==========
+        const schemesData = [
+            {
+                name: 'PM-KISAN Samman Nidhi',
+                hindi: 'पीएम-किसान सम्मान निधि',
+                tag: 'Central Scheme',
+                desc: 'Direct income support of ₹6,000 per year to farmer families, paid in three installments of ₹2,000 each.',
+                benefit: '₹6,000/year direct transfer',
+                benefitIcon: '💰',
+                eligibility: 'Small and marginal farmers with less than 2 hectares',
+                eligible: true
+            },
+            {
+                name: 'Pradhan Mantri Fasal Bima Yojana',
+                hindi: 'प्रधानमंत्री फसल बीमा योजना',
+                tag: 'Crop Insurance',
+                desc: 'Comprehensive crop insurance against natural calamities, pests & diseases. Premium: 2% for Kharif, 1.5% for Rabi crops.',
+                benefit: 'Full risk coverage at subsidized premium',
+                benefitIcon: '🛡️',
+                eligibility: 'All farmers growing notified crops',
+                eligible: true
+            },
+            {
+                name: 'Soil Health Card Scheme',
+                hindi: 'सॉइल हेल्थ कार्ड योजना',
+                tag: 'Soil Health',
+                desc: 'Free soil testing and customized fertilizer recommendations. Updated every 2 years for optimal nutrient management.',
+                benefit: 'Free soil analysis + fertilizer plan',
+                benefitIcon: '🧪',
+                eligibility: 'All farmers (priority to small holders)',
+                eligible: true
+            },
+            {
+                name: 'Kisan Credit Card (KCC)',
+                hindi: 'किसान क्रेडिट कार्ड',
+                tag: 'Credit',
+                desc: 'Short-term credit up to ₹3 lakh at 4% interest (with prompt repayment). Covers cultivation needs and post-harvest expenses.',
+                benefit: '₹3 lakh at 4% interest rate',
+                benefitIcon: '💳',
+                eligibility: 'Farmers, tenant farmers, sharecroppers',
+                eligible: true
+            },
+            {
+                name: 'National Mission on Natural Farming',
+                hindi: 'राष्ट्रीय प्राकृतिक खेती मिशन',
+                tag: 'Sustainable',
+                desc: 'Support for transitioning to chemical-free farming. Training, certification, and market linkage for organic produce.',
+                benefit: 'Training + premium market access',
+                benefitIcon: '🌿',
+                eligibility: 'Farmers willing to adopt natural farming',
+                eligible: false
+            },
+            {
+                name: 'Agr
