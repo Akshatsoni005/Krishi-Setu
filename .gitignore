@@ -1,0 +1,104 @@
+# Environment
+.env
+.env.local
+env/
+venv/
+ENV/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Outputs and generated files
+outputs/
+*.html
+*.geojson
+*.geotiff
+*.tif
+
+# Data files
+data/raw/
+data/processed/
+*.csv
+!training_data.csv
+
+# Models
+models/
+*.pkl
+*.joblib
+
+# Logs
+logs/
+*.log
+
+# Cache
+.cache/
+.pytest_cache/
+.mypy_cache/
+
+# Testing
+htmlcov/
+.coverage
+.hypothesis/
+
+# Credentials (IMPORTANT!)
+credentials.json
+*.pem
+*.key
+secrets/
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Tooling and Workspace
+.jetro/
+.cursor/
+.agents/
+.mcp.json
+.windsurfrules
+AGENT.md
+CLAUDE.md
+
+# Project Specific
+agri_env/
+scratch/
+final_*.txt
+pipeline_*.txt
+*.txt

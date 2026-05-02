@@ -1,0 +1,26 @@
+name: agri_env
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.9
+  - earthengine-api
+  - geemap
+  - folium
+  - rasterio
+  - geopandas
+  - scikit-learn
+  - pandas
+  - numpy
+  - matplotlib
+  - jupyter
+  - pip
+  - pip:
+    - fastapi
+    - uvicorn[standard]
+    - python-multipart
+    - pydantic
+    - python-dotenv
+    - aiofiles
+    - Pillow
+    - requests
